@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { router } from 'expo-router';
 import { saveReading } from '@/utils/storage';
 import { BloodPressureReading } from '@/types';
 
@@ -29,7 +30,9 @@ export default function NewReading() {
       setSystolic('');
       setDiastolic('');
       setHeartRate('');
-      Alert.alert('Sucesso', 'Medição salva!');
+      Alert.alert('Sucesso', 'Medição salva!', [
+        { text: 'OK', onPress: () => router.push('/history') }
+      ]);
     } catch (error) {
       Alert.alert('Erro', 'Falha ao salvar');
     }
